@@ -1,0 +1,351 @@
+<html class="dark" lang="id">
+  <head>
+    <!-- SEO BASIC -->
+<title>Catur Battle </title>
+
+<meta name="title" content="Catur Battle">
+<meta name="description" content="Mainkan Catur Battle! Game catur unik dengan mode dadu, AI, dan The King Lives mode.">
+<meta name="keywords" content="catur battle, chess game, chess dice, game catur online, catur unik, chess battle, cardu chess, the king lives, game strategi, chess indonesia">
+<meta name="author" content="Rizki">
+<meta name="robots" content="index, follow">
+
+<!-- MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- THEME -->
+<meta name="theme-color" content="#0f172a">
+
+<!-- FAVICON / LOGO KECIL -->
+<link rel="icon" type="image/png" href="https://qriz-art.github.io/gudang/assets/sameki.png">
+
+<!-- OPEN GRAPH / SHARE -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catur Battle - Chess Dice Game">
+<meta property="og:description" content="Game catur modern dengan mode dadu dan sistem Raja hidup kembali.">
+<meta property="og:image" content="https://qriz-art.github.io/gudang/assets/caturbattle.png">
+<meta property="og:url" content="https://caturbattle.vercel.app/">
+<meta property="og:site_name" content="Catur Battle">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&amp;family=Sora:wght@700;800&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            background-color: #0d1321;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(26, 31, 46, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        .angle-cut {
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+        }
+        .battle-card-hover:hover .card-bg {
+            transform: scale(1.1);
+        }
+        .scanning-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            position: absolute;
+            top: 0;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .hero-title-glow {
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.6), 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#00d4ff",
+                      "inverse-on-surface": "#2b3040",
+                      "on-primary-container": "#00586b",
+                      "surface": "#0d1321",
+                      "surface-container": "#1a1f2e",
+                      "on-error-container": "#ffdad6",
+                      "tertiary": "#ffd5d0",
+                      "secondary": "#fff9ef",
+                      "on-tertiary-container": "#a4000f",
+                      "error": "#ffb4ab",
+                      "on-secondary-container": "#725f00",
+                      "on-primary-fixed": "#001f27",
+                      "secondary-container": "#ffdb3c",
+                      "on-primary": "#003642",
+                      "on-tertiary-fixed": "#410002",
+                      "on-surface-variant": "#bbc9cf",
+                      "surface-bright": "#333949",
+                      "primary-fixed": "#b4ebff",
+                      "on-secondary-fixed-variant": "#544600",
+                      "secondary-fixed": "#ffe16d",
+                      "inverse-primary": "#00677e",
+                      "primary-fixed-dim": "#3cd7ff",
+                      "on-error": "#690005",
+                      "tertiary-fixed": "#ffdad6",
+                      "inverse-surface": "#dde2f6",
+                      "outline-variant": "#3c494e",
+                      "surface-container-low": "#161b2a",
+                      "surface-container-highest": "#2f3444",
+                      "on-surface": "#dde2f6",
+                      "tertiary-container": "#ffaea5",
+                      "on-background": "#dde2f6",
+                      "on-secondary-fixed": "#221b00",
+                      "outline": "#859398",
+                      "surface-container-lowest": "#080e1c",
+                      "error-container": "#93000a",
+                      "on-tertiary": "#690006",
+                      "primary": "#a8e8ff",
+                      "on-primary-fixed-variant": "#004e5f",
+                      "surface-dim": "#0d1321",
+                      "secondary-fixed-dim": "#e9c400",
+                      "on-secondary": "#3a3000",
+                      "background": "#0d1321",
+                      "tertiary-fixed-dim": "#ffb4ab",
+                      "surface-tint": "#3cd7ff",
+                      "surface-container-high": "#242a39",
+                      "surface-variant": "#2f3444",
+                      "on-tertiary-fixed-variant": "#93000c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "container-max-width": "1440px",
+                      "margin-mobile": "16px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "nav-item": ["hankenGrotesk"],
+                      "display-xl": ["sora"],
+                      "headline-lg": ["sora"],
+                      "headline-lg-mobile": ["sora"],
+                      "stat-value": ["jetbrainsMono"],
+                      "body-md": ["hankenGrotesk"]
+              },
+              "fontSize": {
+                      "nav-item": ["18px", {"lineHeight": "1.5", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                      "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "stat-value": ["20px", {"lineHeight": "1.0", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Global Background Grid & Particles -->
+<div class="fixed inset-0 z-[-1] pointer-events-none opacity-40">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-container/10 via-background to-background"></div>
+<div class="absolute inset-0" style="background-image: radial-gradient(#ffffff0a 1px, transparent 1px); background-size: 40px 40px;"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 bg-surface/20 backdrop-blur-xl border-b border-outline-variant/30 shadow-md sticky top-0 z-40">
+<div class="flex items-center gap-6">
+<h1 class="font-display-xl text-headline-lg italic uppercase tracking-tighter text-primary-container">CATUR BATTLE</h1>
+</div>
+<div class="flex items-center gap-gutter">
+
+
+</div>
+</header>
+<!-- Hero Branding Section -->
+<section class="relative px-margin-mobile md:px-margin-desktop pt-20 pb-12 overflow-hidden">
+<div class="max-w-container-max-width mx-auto relative z-10">
+<div class="mb-2">
+<span class="text-primary-container font-nav-item tracking-[0.3em] uppercase text-sm">Season 1: Digital Game </span>
+</div>
+<h1 class="font-display-xl text-[42px] sm:text-[52px] md:text-display-xl italic uppercase tracking-tight hero-title-glow leading-none mb-6 break-words">
+                    DOMINATION <br>OF <br> <span class="text-primary-container">THE KING </span>
+</h1>
+<p class="max-w-xl text-on-surface-variant font-body-md text-lg leading-relaxed mb-8">
+                    Masuki arena tempat strategi grandmaster bermain game catur battle . Susun bidak Anda, dan hancurkan lawan dalam evolusi catur digital terunggul.</p>
+<div class="flex gap-4">
+<a href="rules.html" class="bg-primary-container text-on-primary-container font-bold px-10 py-4 angle-cut hover:brightness-110 active:scale-95 transition-all shadow-lg flex items-center gap-2">
+  <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">
+    menu_book
+  </span>
+  RULES
+</a>
+
+</div>
+</div>
+<!-- Hero Piece Decor -->
+<div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-20 md:opacity-100 pointer-events-none">
+<img class="w-full h-full object-cover mix-blend-screen" data-alt="A macro shot of a futuristic chess knight piece constructed from translucent obsidian and glowing electric blue circuits. The piece is set against a dark, digital landscape with floating data particles and a soft bokeh of neon grids. High-contrast lighting emphasizes the sharp, aggressive angles of the piece, reinforcing a sense of digital warfare and high-stakes strategy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyIEQw-xb5KTjq8qsRYAuBfcvBQiRF-D8dnNpJKmDfIJNShxb3YB_8bZwfYknmLUeSdLnXzJl9K3PdXo41tvEwiezrGUyyeoQxzzStBcaPjDYfGytIrNVOAPCHzlWN37RCYg1bxo7smZ7Rp2_m_4UotMbWUKUS3mij5iikBTrdJYrhg-ZyzzYgiiieGLWC36XTCVPLT3n-ZpHfenKSRHXyCxFXc2j1MoARBH1qz3TCdxq8kAUxA-Vi_-noM5cvYV9uw1_CdYlGNKg" style="transform: translate(9.9375px, 1.36095px);">
+</div>
+</section>
+<!-- Game Mode Selection Grid -->
+<section class="px-margin-mobile md:px-margin-desktop py-12 mb-20">
+<div class="max-w-container-max-width mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Mode: Normal -->
+<div class="battle-card-hover relative h-[500px] group overflow-hidden glass-panel rounded-xl cursor-pointer">
+<div class="scanning-line"></div>
+<div class="absolute inset-0 card-bg transition-transform duration-700">
+<img class="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" data-alt="A minimalist and elegant scene featuring classic wooden chess pieces on a sleek, dark marble board. The lighting is soft and focused, creating a sophisticated and traditional atmosphere. Shadows are deep and professional, emphasizing the tactile quality of the pieces, set within a dark luxury gaming environment that bridges the gap between classic and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcMEJBHyYHCfU6DYtxiRmPCHOgWW_5CgBGdhb-HuKGL02xQegrqGg7BkyA_O6nIu4wzK_u6BJx_DkOFyhb7PAJCvWhz7G9lB_pCTq4jYOc9t273MQshPBq173hR6kZmG1pIxZHVNySZxVoBrH5XPU5b2Z1bJdRjBlFB-qszou9VPwlN95SHa2EiWQIWyuAIpfMFOrdyX4qJxJs2K1jePMetFUFuyh503Mvvd6gcCmFBgb0r8rmxOb9mhX33ZAlPVO7g2EeS9KCQnI">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+<div class="absolute bottom-0 p-8 w-full">
+<span class="text-xs font-bold tracking-[0.2em] text-outline uppercase mb-2 block">Strategic / Ranked</span>
+<h3 class="font-headline-lg text-headline-lg mb-4" style="transform: translateY(0px); transition: transform 0.3s;">NORMAL</h3>
+<p class="text-on-surface-variant mb-6 text-sm">Rasakan pengalaman klasik abadi dengan sistem yang kompetitif dan aturan turnamen.</p>
+<button class="w-full py-3 border border-outline/30 hover:border-primary-container/50 hover:text-primary-container transition-all uppercase font-nav-item text-sm">ENTER QUEUE</button>
+</div>
+</div>
+<!-- Mode: Cardu -->
+<div class="battle-card-hover relative h-[500px] group overflow-hidden glass-panel rounded-xl cursor-pointer border-secondary-container/20">
+<div class="scanning-line" style="animation-delay: 1s;"></div>
+<div class="absolute inset-0 card-bg transition-transform duration-700">
+<img class="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity" data-alt="Playful and vibrant gaming concept showing neon-glowing dice scattering across a digital board with chess pieces. The color palette features pops of yellow and cyan against a dark tech background. The scene is energetic and kinetic, with motion blur on the falling dice, suggesting a fast-paced, luck-meets-skill game mode in a futuristic arcade setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfdDJw6LjMO-WPhBHeBW5oRPp6xW3lmwtYj9J6vh4LpscVSPTr2kXBcqFN-nRHW2eqo27yCCG_qkr4hm4WtNoIJyRjk6Ret4OrY6ZgxJwaCcwWUDWsmK4uSvbdvbYguDYWenyNaSZNpSIynnDACxql6uiTs0SEeKexu_jAvfZSU2i1Vs5Edxm8EFpzfnv0aNuNSaMdTKxU9Qr4aVozm7Am5YJ7QzSW8LMsKXnMeXbJr7fPC4gA4LtFKp2Egw-y5UEKmgYQNGqWGcc">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+<div class="absolute bottom-0 p-8 w-full">
+<span class="text-xs font-bold tracking-[0.2em] text-secondary-container uppercase mb-2 block">Casual / Chaotic</span>
+<h3 class="font-headline-lg text-headline-lg mb-4 text-secondary-container" style="transform: translateY(0px); transition: transform 0.3s;">CARDU</h3>
+<p class="text-on-surface-variant mb-6 text-sm">Catur Dadu. Setiap giliran adalah pertaruhan. Lakukan lemparan dadu untuk menentukan jarak pergerakan dan membuka kemampuan khusus.</p>
+<button class="w-full py-3 bg-secondary-container/10 border border-secondary-container/30 text-secondary-container hover:bg-secondary-container/20 transition-all uppercase font-nav-item text-sm">START BRAWL</button>
+</div>
+</div>
+<!-- Mode: Battle -->
+<div class="battle-card-hover relative h-[500px] group overflow-hidden glass-panel rounded-xl cursor-pointer border-primary-container/50 neon-glow-primary">
+<div class="scanning-line" style="animation-delay: 0.5s;"></div>
+<div class="absolute inset-0 card-bg transition-transform duration-700">
+<img class="w-full h-full object-cover opacity-50 group-hover:opacity-70 transition-opacity" data-alt="An intense, cinematic close-up of a battle-damaged chess king piece enveloped in crackling electric blue lightning and embers. The piece is highly detailed with metallic textures and carbon fiber accents. The background is a chaotic battlefield of glowing red and blue particles, creating an epic, high-stakes atmosphere for the ultimate game mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrWTVJxkbyWK0H6Iej0LpAOuiIkT4gm37v89H2O4ZoZdCzGdTJkzsXssgT8u1dPX7JjQZxCUaMeK5_bQTG46hlUiLfkUXPRStJ2gmVietfWtbq-C4PvTfJKgmAABwIk_EwQKVKE_4se9QsjJ15NYrNqB1HVmpoBIFkxLqjuMn1uhVfzeG9SwV_L82E1QElgiSH5fvACzYVx9UQNNKhQn_6u3Pl3VbdQF0HU3h_myoJZHd8qsMWEH_lUAdWf3O5AHCZKdwy7QR-CQI">
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+<div class="absolute bottom-0 p-8 w-full">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xs font-bold tracking-[0.2em] text-primary-container uppercase block">The King OF Lives</span>
+<span class="bg-primary-container text-on-primary-container text-[10px] px-2 py-0.5 font-bold animate-pulse rounded">NEW SEASON</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg mb-4 text-primary-container italic" style="transform: translateY(0px); transition: transform 0.3s;">CATUR BATTLE</h3>
+<p class="text-on-surface-variant mb-6 text-sm">Perang taktis penuh. Unit lapis baja, kemampuan pamungkas, dan bahaya lingkungan di papan permainan.</p>
+<button class="w-full py-4 bg-primary-container text-on-primary-container hover:brightness-125 transition-all uppercase font-nav-item text-sm font-bold shadow-[0_0_20px_rgba(0,212,255,0.4)]">JOIN THE BATTLE</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer (Using Shell Logic) -->
+<footer class="mt-auto w-full relative bg-surface-container-lowest border-t border-outline-variant/20 py-6 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<span class="font-display-xl text-body-md text-primary uppercase tracking-wider">CATUR BATTLE</span>
+<div class="flex gap-8">
+<a class="text-outline hover:text-primary transition-colors font-body-md text-body-md" href="#">Terms of Combat</a>
+<a class="text-outline hover:text-primary transition-colors font-body-md text-body-md" href="#">Privacy Protocol</a>
+<a class="text-outline hover:text-primary transition-colors font-body-md text-body-md" href="#">Support</a>
+</div>
+<p class="font-body-md text-body-md text-outline/50 uppercase">2026 pahlawan datang </p>
+</footer>
+</main>
+
+<script>
+        // Micro-interactions for hovering and state changes
+        document.querySelectorAll('.battle-card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const title = card.querySelector('h3');
+                title.style.transform = 'translateY(-4px)';
+                title.style.transition = 'transform 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                const title = card.querySelector('h3');
+                title.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Background movement effect
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            const heroImg = document.querySelector('section img');
+            if(heroImg) {
+                heroImg.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
+            }
+        });
+    </script>
+    <script>
+  // Tombol Hero
+  const quickMatchBtn = document.querySelectorAll("button")[0];
+  const practiceBtn = document.querySelectorAll("button")[1];
+
+  quickMatchBtn.addEventListener("click", () => {
+    window.location.href = "cardu.html";
+  });
+
+  practiceBtn.addEventListener("click", () => {
+    window.location.href = "normal.html";
+  });
+
+  // Tombol Mode Normal
+  const normalBtn = document.querySelectorAll(".battle-card-hover button")[0];
+  normalBtn.addEventListener("click", () => {
+    window.location.href = "normal.html";
+  });
+
+  // Tombol Mode Cardu
+  const carduBtn = document.querySelectorAll(".battle-card-hover button")[1];
+  carduBtn.addEventListener("click", () => {
+    window.location.href = "cardu.html";
+  });
+
+  // Tombol Mode Battle
+  const battleBtn = document.querySelectorAll(".battle-card-hover button")[2];
+  battleBtn.addEventListener("click", () => {
+    window.location.href = "thekinglives.html";
+  });
+
+  // Efek Hover
+  document.querySelectorAll('.battle-card-hover').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      const title = card.querySelector('h3');
+      title.style.transform = 'translateY(-4px)';
+      title.style.transition = 'transform 0.3s ease';
+    });
+
+    card.addEventListener('mouseleave', () => {
+      const title = card.querySelector('h3');
+      title.style.transform = 'translateY(0)';
+    });
+  });
+
+  // Background Movement
+  window.addEventListener('mousemove', (e) => {
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    const heroImg = document.querySelector('section img');
+
+    if (heroImg) {
+      heroImg.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
+    }
+  });
+</script>
+
+
+</body></html>
